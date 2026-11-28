@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #15141b;
+  color: #f5f1fa;
+}
+
+::selection {
+  background: rgba(151, 71, 232, 0.35);
+  color: white;
+}
+
+.mode-content {
+  animation: modeEnter 500ms ease both;
+}
+
+@keyframes modeEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mode-content {
+    animation: none;
+  }
+}
+
+/* Smooth terminal-style reveal */
+.typing-name {
+  --type-time: 1.8s; /* typing speed: raise for slower */
+  --type-ease: cubic-bezier(0.65, 0, 0.35, 1); /* smooth start and finish */
+  --type-delay: 0.5s;
+
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+
+  /* hidden at first, wipes in from the left */
+  animation: nameReveal var(--type-time) var(--type-ease) var(--type-delay) both;
+}
+
+/* the cursor travels along the edge of the reveal, then fades out */
+.typing-name::after {
+  content: "";
+  position: absolute;
+  top: 8%;
+  bottom: 8%;
+  left: 0;
+  width: 2px;
+  background: #c084fc;
+
+  animation: cursorTravel var(--type-time) var(--type-ease) var(--type-delay)
+    both;
+}
+
+@keyframes nameReveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes cursorTravel {
+  0% {
+    left: 0;
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 2px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-name {
+    animation: none;
+    clip-path: none;
+  }
+  .typing-name::after {
+    display: none;
+  }
+}
+
+/* Gentle floating profile animation */
+@keyframes profileFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+/* Scroll reveal animation */
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0);
+  filter: blur(6px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
