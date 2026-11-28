@@ -23,23 +23,23 @@ function DeveloperJourney() {
   return (
     <section
       id="journey"
-      className="relative py-24 px-6 lg:px-12 overflow-hidden"
+      className="relative py-16 md:py-24 px-4 sm:px-6 lg:px-12 overflow-hidden"
     >
       {/* Background accent */}
       <div className="absolute left-0 top-1/3 w-72 h-72 rounded-full bg-purple-600/[0.07] blur-[110px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section heading */}
-        <div className="mb-16">
-          <p className="text-purple-400 text-xs md:text-sm font-semibold tracking-[0.25em] mb-4">
+        <div className="mb-12 md:mb-16">
+          <p className="text-purple-400 text-xs md:text-sm font-semibold tracking-[0.2em] mb-4">
             EXPERIENCE & BACKGROUND
           </p>
 
-          <h2 className="text-4xl md:text-5xl font-bold leading-tight">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">
             My Professional <span className="text-purple-400">Journey.</span>
           </h2>
 
-          <p className="text-gray-400 mt-5 max-w-2xl leading-8">
+          <p className="text-gray-400 mt-5 max-w-2xl text-sm sm:text-base leading-7 sm:leading-8">
             My educational foundation and academic work have shaped my interest
             in technology, problem-solving and developing practical digital
             solutions.
@@ -48,63 +48,58 @@ function DeveloperJourney() {
 
         {/* Timeline */}
         <div className="relative max-w-6xl mx-auto">
-          {/* Central timeline line on desktop */}
+          {/* Timeline line */}
           <div
             className="
-            hidden md:block
-            absolute left-1/2 top-4 bottom-4
-            w-px -translate-x-1/2
-            bg-gradient-to-b
-            from-purple-400/70
-            via-purple-500/40
-            to-transparent
-          "
+              absolute left-[10px] md:left-1/2
+              top-3 bottom-3
+              w-px md:-translate-x-1/2
+              bg-gradient-to-b
+              from-purple-400/70
+              via-purple-500/40
+              to-transparent
+            "
           />
 
-          {/* Left timeline line on mobile */}
-          <div
-            className="
-            md:hidden
-            absolute left-[9px] top-4 bottom-4
-            w-px
-            bg-gradient-to-b
-            from-purple-400/70
-            via-purple-500/40
-            to-transparent
-          "
-          />
-
-          <div className="space-y-12 md:space-y-16">
+          <div className="space-y-8 md:space-y-16">
             {journey.map((item, index) => {
               const isLeft = index % 2 === 0;
 
               return (
                 <div
                   key={item.number}
-                  className="relative grid grid-cols-[20px_1fr] md:grid-cols-[1fr_40px_1fr] items-center gap-5 md:gap-0"
+                  className="
+                    relative
+                    grid grid-cols-[22px_minmax(0,1fr)]
+                    md:grid-cols-[1fr_40px_1fr]
+                    gap-3 md:gap-0
+                    items-start md:items-center
+                  "
                 >
-                  {/* Left card */}
+                  {/* Left card - desktop */}
                   <div
                     className={`
-                    ${isLeft ? "block" : "hidden"}
-                    md:col-start-1
-                  `}
+                      hidden md:block
+                      md:col-start-1
+                      ${isLeft ? "" : "md:invisible"}
+                    `}
                   >
-                    <JourneyCard item={item} />
+                    {isLeft && <JourneyCard item={item} />}
                   </div>
 
                   {/* Timeline marker */}
                   <div
                     className="
-                    col-start-1 row-start-1
-                    md:col-start-2
-                    flex justify-center items-center
-                    z-10
-                  "
+                      col-start-1 row-start-1
+                      md:col-start-2
+                      flex justify-center
+                      pt-5 md:pt-0
+                      z-10
+                    "
                   >
                     <div
                       className="
-                      w-5 h-5 rounded-full
+                      w-5 h-5 shrink-0 rounded-full
                       bg-[#15141B]
                       border-[5px] border-purple-500
                       shadow-[0_0_18px_rgba(168,85,247,0.4)]
@@ -112,18 +107,15 @@ function DeveloperJourney() {
                     />
                   </div>
 
-                  {/* Right card / mobile card */}
+                  {/* Right card - desktop / all cards on mobile */}
                   <div
                     className="
-                    col-start-2 row-start-1
-                    md:col-start-3
-                  "
+                      col-start-2 row-start-1
+                      md:col-start-3
+                      min-w-0
+                    "
                   >
-                    <div
-                      className={`
-                      ${isLeft ? "md:hidden" : "block"}
-                    `}
-                    >
+                    <div className={isLeft ? "md:hidden" : ""}>
                       <JourneyCard item={item} />
                     </div>
                   </div>
@@ -141,27 +133,28 @@ function JourneyCard({ item }) {
   return (
     <article
       className="
-      relative rounded-3xl
-      border border-white/10
-      bg-white/[0.04]
-      backdrop-blur-xl
-      p-6 md:p-8
-      transition-all duration-300
-      hover:border-purple-400/40
-      hover:bg-white/[0.06]
-      hover:-translate-y-1
-    "
+        w-full min-w-0
+        rounded-2xl md:rounded-3xl
+        border border-white/10
+        bg-white/[0.04]
+        backdrop-blur-xl
+        p-5 sm:p-6 md:p-8
+        transition-all duration-300
+        hover:border-purple-400/40
+        hover:bg-white/[0.06]
+        md:hover:-translate-y-1
+      "
     >
       {/* Card header */}
-      <div className="flex flex-wrap justify-between items-center gap-3 mb-7">
+      <div className="flex flex-wrap justify-between items-center gap-3 mb-5 md:mb-7">
         <span className="text-3xl font-bold text-purple-400/30">
           {item.number}
         </span>
 
         <span
           className="
-          rounded-full px-3 py-2
-          text-xs font-medium
+          rounded-full px-3 py-1.5
+          text-[10px] sm:text-xs font-medium
           text-purple-300
           border border-purple-400/20
           bg-purple-500/[0.08]
@@ -172,23 +165,24 @@ function JourneyCard({ item }) {
       </div>
 
       {/* Period */}
-      <p className="text-purple-300 text-sm font-semibold mb-3">
+      <p className="text-purple-300 text-xs sm:text-sm font-semibold mb-3">
         {item.period}
       </p>
 
       {/* Title */}
       <h3
         className="
-        text-xl md:text-2xl
+        text-lg sm:text-xl md:text-2xl
         font-bold text-white
-        leading-snug mb-4
+        leading-snug mb-3 sm:mb-4
+        break-words
       "
       >
         {item.title}
       </h3>
 
       {/* Organization */}
-      <p className="text-gray-500 text-xs md:text-sm mb-5">
+      <p className="text-gray-500 text-xs sm:text-sm mb-4 sm:mb-5">
         {item.organization}
       </p>
 
@@ -196,7 +190,8 @@ function JourneyCard({ item }) {
       <p
         className="
         text-gray-300/75
-        text-sm leading-7
+        text-xs sm:text-sm
+        leading-6 sm:leading-7
       "
       >
         {item.description}
